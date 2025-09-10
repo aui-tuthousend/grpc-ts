@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package chat;
+
+message ChatMessage {
+  string user = 1;
+  string content = 2;
+}
+
+message Empty {}
+
+service ChatService {
+  rpc Chat(stream ChatMessage) returns (stream ChatMessage);
+  rpc Notify(Empty) returns (stream ChatMessage);
+}
+
